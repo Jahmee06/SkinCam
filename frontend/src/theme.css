@@ -1,0 +1,31 @@
+/* YOUR DESIGN STARTS HERE. Change a value, save, and the whole site updates. */
+:root {
+  /* Main color: buttons, links, highlights */
+  --purple: #613dc1;
+  --purple-dark: #4c2e9c; /* the same color when you hover */
+
+  /* Backgrounds */
+  --page: #ffffff;
+  --lavender: #e9e7f8; /* soft panels */
+  --lavender-dark: #d8d3f3;
+  --mint: #cfeee6; /* "Saved" buttons */
+
+  /* Text and lines */
+  --ink: #1c1530;
+  --muted: #5f5a70;
+  --line: #d9d6e6;
+
+  /* Meaning: keep these easy to tell apart */
+  --clay: #a3401f; /* errors and "Get care today" */
+  --clay-bg: #fbe9e2;
+  --amber: #7a5200; /* "See someone soon" */
+  --amber-bg: #fdf1d3;
+
+  /* Fonts */
+  --display: 'Fraunces Variable', Georgia, serif; /* headings */
+  --body: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+
+  /* Shape: 0 is square, bigger is rounder */
+  --corner: 1.25rem;
+  --button-corner: 999px;
+}

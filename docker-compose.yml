@@ -1,0 +1,35 @@
+# Runs the whole app on your computer: docker compose up --build
+# Edits to the code show up without a rebuild.
+services:
+  mongo:
+    image: mongo:8
+    volumes: [mongo-data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 12
+
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017
+      COOKIE_SECURE: "false" # localhost has no https
+    volumes: [./backend:/app]
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:5173:5173"]
+    environment:
+      API_URL: http://backend:5000
+      WATCH_POLLING: "true" # Docker on Windows doesn't report file changes
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on: [backend]
+
+volumes:
+  mongo-data:

@@ -1,0 +1,17 @@
+# Render reads this file to set up the live site.
+services:
+  - type: web
+    name: skincam
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off" # you press Deploy yourself
+    envVars:
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: ANTHROPIC_API_KEY
+        sync: false # typed into Render, never saved in GitHub
+      - key: MONGODB_URI
+        sync: false
+      - key: DAILY_SCAN_LIMIT
+        value: "100"
