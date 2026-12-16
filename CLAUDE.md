@@ -6,7 +6,7 @@ React pages (`frontend/`), Flask API (`backend/skincam/`), MongoDB, Claude for p
 
 - Never commit, push or deploy. Jay does that.
 - Never read, print or edit `.env`.
-- Jay is learning. Explain why, name the file, and keep changes small enough to read.
+- Explain why, name the file, and keep changes small enough to read.
 - Never store photos, or log photos or reports.
 - Jay designs this app. Don't restyle it or choose colors, art or wording unasked. Ask about the idea first, then help build it.
 - Never add code or art from Adopt-A-Pet.
