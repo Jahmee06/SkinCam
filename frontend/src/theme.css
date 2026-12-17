@@ -1,19 +1,21 @@
 /* YOUR DESIGN STARTS HERE. Change a value, save, and the whole site updates. */
+
+/* Look A: Espresso and cream. This is the look you get by default. */
 :root {
   /* Main color: buttons, links, highlights */
-  --purple: #613dc1;
-  --purple-dark: #4c2e9c; /* the same color when you hover */
+  --purple: #3a1a12;
+  --purple-dark: #1f0d08; /* the same color when you hover */
 
   /* Backgrounds */
-  --page: #ffffff;
-  --lavender: #e9e7f8; /* soft panels */
-  --lavender-dark: #d8d3f3;
-  --mint: #cfeee6; /* "Saved" buttons */
+  --page: #fffbee;
+  --lavender: #f1e8d8; /* soft panels */
+  --lavender-dark: #e5d8c3;
+  --mint: #dfe3cf; /* "Saved" buttons */
 
   /* Text and lines */
-  --ink: #1c1530;
-  --muted: #5f5a70;
-  --line: #d9d6e6;
+  --ink: #1f0d08;
+  --muted: #6b5850;
+  --line: #d9ccb8;
 
   /* Meaning: keep these easy to tell apart */
   --clay: #a3401f; /* errors and "Get care today" */
@@ -22,10 +24,36 @@
   --amber-bg: #fdf1d3;
 
   /* Fonts */
-  --display: 'Fraunces Variable', Georgia, serif; /* headings */
-  --body: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --display: 'Helvetica Neue', Arial, sans-serif; /* headings */
+  --body: 'Helvetica Neue', Arial, sans-serif;
 
   /* Shape: 0 is square, bigger is rounder */
-  --corner: 1.25rem;
-  --button-corner: 999px;
+  --corner: 0;
+  --button-corner: 0;
+}
+
+/* Look B: Quiet lotus. Turn it on with data-look="b" on <html>.
+   It only changes colors. Fonts, shape and meaning colors come from Look A. */
+:root[data-look='b'] {
+  /* Main color */
+  --purple: #1a1a1a;
+  --purple-dark: #000000; /* hover */
+
+  /* Backgrounds */
+  --page: #eeeeec;
+  --lavender: #f3dfe0; /* soft panels */
+  --lavender-dark: #e8cccf;
+  --mint: #dcdccb; /* "Saved" buttons */
+
+  /* Text and lines */
+  --ink: #1a1a1a;
+  --muted: #5c5c5e;
+  --line: #cfcfcc;
+}
+
+/* Headings: thick letters, set close together */
+main h1,
+main h2 {
+  font-weight: 700;
+  letter-spacing: -0.05em;
 }

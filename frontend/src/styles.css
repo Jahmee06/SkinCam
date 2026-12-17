@@ -38,9 +38,25 @@ main { flex: 1; }
 .nav nav a.active { color: var(--ink); box-shadow: 0 2px 0 var(--purple); }
 
 /* Home */
-.home { max-width: 66rem; margin: 0 auto; padding: clamp(3rem, 10vh, 7rem) clamp(1.25rem, 5vw, 2.5rem); }
+.home { display: grid; grid-template-columns: 1fr 1fr; align-items: start; max-width: 66rem; margin: 0 auto; padding: clamp(3rem, 10vh, 7rem) clamp(1.25rem, 5vw, 2.5rem); }
 .home h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); max-width: 16ch; }
 .home .lead { margin: 1.5rem 0 2rem; }
+.home-text { position: relative; z-index: 1; } /* keeps the text on top where the photo slides under it */
+
+@media (min-width: 1100px) {
+  .home h1 { position: relative; left: 4rem; }
+  .home .lead, .home .actions { position: relative; left: -2rem; }
+  .home .lead { max-width: 22rem; }
+}
+
+/* Magnifier: a blurred photo with a sharp, soft-edged circle on top */
+.magnifier { --x: 50%; --y: 50%; --r: 0px; position: relative; aspect-ratio: 3 / 4; margin: -3rem 0 0 -8rem; overflow: hidden; border-radius: var(--corner); }
+.magnifier img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.magnifier .blurred { filter: blur(14px); transform: scale(1.08); } /* the small zoom hides the fuzzy blur edge */
+.magnifier .sharp {
+  -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 55%, transparent);
+  mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 55%, transparent);
+}
 
 /* Pages */
 .page { width: 100%; max-width: 66rem; margin: 0 auto; padding: 2.5rem clamp(1.25rem, 5vw, 2.5rem) 5rem; }
@@ -70,7 +86,7 @@ legend { font-weight: 600; margin-bottom: .55rem; padding: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
 .chips input { position: absolute; opacity: 0; }
 .chips label { position: relative; cursor: pointer; }
-.chips span { display: block; padding: .5rem .95rem; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font-size: .925rem; }
+.chips span { display: block; padding: .5rem .95rem; border: 1.5px solid var(--line); border-radius: var(--button-corner); background: #fff; font-size: .925rem; }
 .chips label:hover span { border-color: var(--purple); }
 .chips input:checked + span { background: var(--purple); border-color: var(--purple); color: #fff; }
 .chips input:focus-visible + span { outline: 3px solid var(--purple); outline-offset: 2px; }
@@ -126,7 +142,7 @@ dialog::backdrop { background: rgb(40 25 80 / .55); }
 .history a { display: grid; grid-template-columns: 8rem 1fr 8rem 10rem; gap: 1rem; align-items: center; padding: 1.1rem 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
 .history a:hover strong { color: var(--purple); text-decoration: underline; }
 .history time, .history span { color: var(--muted); font-size: .925rem; }
-.history .tag { justify-self: start; padding: .2rem .7rem; border-radius: 999px; background: var(--lavender); color: var(--ink); }
+.history .tag { justify-self: start; padding: .2rem .7rem; border-radius: var(--button-corner); background: var(--lavender); color: var(--ink); }
 .history .tag.soon { background: var(--amber-bg); color: var(--amber); }
 .history .tag.urgent { background: var(--clay); color: #fff; }
 .account { padding-top: 2rem; font-size: .925rem; }
@@ -140,5 +156,11 @@ dialog::backdrop { background: rgb(40 25 80 / .55); }
   .history a { grid-template-columns: 1fr auto; gap: .25rem 1rem; }
   .history time, .history a span:nth-child(3) { grid-column: 1; }
   .history .tag { grid-column: 2; grid-row: 1 / span 2; }
+  .home { grid-template-columns: 1fr; gap: 2.5rem; }
+  .magnifier { margin: 0; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { animation: none !important; }
+  .magnifier .blurred { filter: none; transform: none; }
+  .magnifier .sharp { display: none; }
+}
